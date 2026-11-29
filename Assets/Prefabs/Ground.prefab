@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 3779509918145940907}
   - component: {fileID: 5243005885462228916}
   - component: {fileID: 6248768906748396447}
-  - component: {fileID: 4977344813725887525}
   m_Layer: 0
   m_Name: Ground
   m_TagString: Ground
@@ -27,13 +26,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5826813583945672408}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_LocalPosition: {x: 2.2450001, y: -6.58, z: 0}
-  m_LocalScale: {x: 46.31197, y: 0.25, z: 1}
+  m_LocalScale: {x: 31.83948, y: 0.25, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
 --- !u!212 &5243005885462228916
 SpriteRenderer:
   serializedVersion: 2
@@ -139,16 +138,3 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &4977344813725887525
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5826813583945672408}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 02deae85521251849beb99c9f5f7d2a4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GroundScript
-  playerTransform: {fileID: 0}

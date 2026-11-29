@@ -1,12 +1,15 @@
 using UnityEngine;
 
-public class CameraScript : MonoBehaviour
+[RequireComponent(typeof(Camera))]
+public class CameraFit : MonoBehaviour
 {
-    [SerializeField] private Transform playerTransform;
-    [SerializeField] private float xOffset;
+    [SerializeField] private float trackWidth = 2.44f;
+    [SerializeField] private int trackCount = 3;
 
-    void Update()
+    void Awake()
     {
-        transform.position = new Vector3(playerTransform.position.x+xOffset,transform.position.y,-10);
+        Camera cam = GetComponent<Camera>();
+        float visibleWidth = trackWidth * trackCount;
+        cam.orthographicSize = visibleWidth / (2f * cam.aspect);
     }
 }
