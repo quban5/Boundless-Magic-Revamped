@@ -260,7 +260,7 @@ public class PlayerScript : MonoBehaviour
         //Move down
         if (PlayerInputManager.Instance.rightClicked)
         {
-            if ((int)layerPosition < 3)
+            if ((int)layerPosition < 2)
             {
                 layerPosition += 1;
             }

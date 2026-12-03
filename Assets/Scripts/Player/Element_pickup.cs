@@ -4,24 +4,24 @@ public class ColorPalette : MonoBehaviour
 {
     [Header("Available Colors")]
 
-    [SerializeField] private Color colorQ = Color.red;
-    [SerializeField] private Color colorW = Color.yellow;
-    [SerializeField] private Color colorE = Color.blue;
+    [SerializeField] private Color colorZ = Color.red;
+    [SerializeField] private Color colorX = Color.yellow;
+    [SerializeField] private Color colorC = Color.blue;
 
     public bool TryGetColor(int index, out Color color)
     {
         switch (index)
         {
             case 0:
-                color = colorQ;
+                color = colorZ;
                 return true;
 
             case 1:
-                color = colorW;
+                color = colorX;
                 return true;
 
             case 2:
-                color = colorE;
+                color = colorC;
                 return true;
 
             default:
