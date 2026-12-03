@@ -2,6 +2,86 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
+
+[RequireComponent(typeof(Rigidbody2D))]
+
+public class PlayerColorInteraction : MonoBehaviour
+{
+    [Header("Player")]
+    [SerializeField] private SpriteRenderer playerSprite;
+
+    private ColorPalette targetPalette;
+
+    private void Awake()
+    {
+        if (playerSprite == null)
+        {
+            playerSprite = GetComponent<SpriteRenderer>();
+        }
+    }
+
+    private void Update()
+    {
+        //color selection
+        if (targetPalette == null)
+            return;
+
+        if (Keyboard.current == null)
+            return;
+
+        if (Keyboard.current.zKey.wasPressedThisFrame)
+        {
+            ApplyColor(0);
+        }
+
+        else if (Keyboard.current.xKey.wasPressedThisFrame)
+        {
+            ApplyColor(1);
+        }
+
+        else if (Keyboard.current.cKey.wasPressedThisFrame)
+        {
+            ApplyColor(2);
+        }
+    }
+    //player color = selected color
+    private void ApplyColor(int index)
+    {
+        if (targetPalette.TryGetColor(index, out Color selectedColor))
+        {
+            playerSprite.color = selectedColor;
+
+            Debug.Log("color nr" + (index + 1));
+        }
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        ColorPalette palette =
+            other.GetComponentInParent<ColorPalette>();
+
+        if (palette != null)
+        {
+            targetPalette = palette;
+
+            Debug.Log("in range");
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        ColorPalette palette =
+            other.GetComponentInParent<ColorPalette>();
+
+        if (palette == targetPalette)
+        {
+            targetPalette = null;
+
+            Debug.Log("out of range");
+        }
+    }
+}
 
 public class PlayerScript : MonoBehaviour
 {
@@ -43,21 +123,21 @@ public class PlayerScript : MonoBehaviour
     private bool shieldActive;
     private bool swordActive;
 
+
     private enum layerPositions
     {
-        Top = 0,
-        UpMiddle = 1,
-        DownMiddle = 2,
-        Bottom = 3,
-        OutOfBoundsBottom = 4,
-        OutOfBoundsTop = 5
+        Left = 0,
+        Middle = 1,
+        Right = 2,
+        OutOfBoundsLeft = 3,
+        OutOfBoundsRight = 4
     }
 
     private layerPositions layerPosition;
 
     void Start()
     {
-        layerPosition = layerPositions.UpMiddle;
+        layerPosition = layerPositions.Middle;
 
         SpellManager.invincibilityEvent += StartInvincibility;
         SpellManager.fireballEvent += SpawnFireball;
@@ -166,7 +246,7 @@ public class PlayerScript : MonoBehaviour
     private void Movement()
     {
         //Move up
-        if (PlayerInputManager.Instance.upClicked)
+        if (PlayerInputManager.Instance.leftClicked)
         {
             if ((int)layerPosition > 0)
             {
@@ -174,11 +254,11 @@ public class PlayerScript : MonoBehaviour
             }
             else
             {
-                layerPosition = layerPositions.OutOfBoundsTop;
+                layerPosition = layerPositions.OutOfBoundsLeft;
             }
         }
         //Move down
-        if (PlayerInputManager.Instance.downClicked)
+        if (PlayerInputManager.Instance.rightClicked)
         {
             if ((int)layerPosition < 3)
             {
@@ -186,7 +266,7 @@ public class PlayerScript : MonoBehaviour
             }
             else
             {
-                layerPosition = layerPositions.OutOfBoundsBottom;
+                layerPosition = layerPositions.OutOfBoundsRight;
             }
         }
         //Align to layer position
@@ -195,21 +275,29 @@ public class PlayerScript : MonoBehaviour
         float lerpedYPos = Mathf.Lerp(currentPos.y, targetYPos, verticalSpeed * Time.deltaTime);
         transform.position = new Vector3(currentPos.x, lerpedYPos, currentPos.z);
 
-        if (layerPosition == layerPositions.OutOfBoundsBottom)
+        if (layerPosition == layerPositions.OutOfBoundsRight)
         {
-            if (currentPos.y - 0.5f < layerPositionValues[(int)layerPositions.OutOfBoundsBottom])
+            if (currentPos.y - 0.5f < layerPositionValues[(int)layerPositions.OutOfBoundsRight])
             {
-                layerPosition = layerPositions.Top;
-                transform.position = new Vector3(currentPos.x, layerPositionValues[(int)layerPositions.OutOfBoundsTop]);
+                layerPosition = layerPositions.Left;
+                transform.position = new Vector3(
+                    currentPos.x,
+                    layerPositionValues[(int)layerPositions.OutOfBoundsLeft],
+                    currentPos.z
+                );
             }
         }
 
-        if (layerPosition == layerPositions.OutOfBoundsTop)
+        if (layerPosition == layerPositions.OutOfBoundsLeft)
         {
-            if (currentPos.y + 0.5f > layerPositionValues[(int)layerPositions.OutOfBoundsTop])
+            if (currentPos.y + 0.5f > layerPositionValues[(int)layerPositions.OutOfBoundsLeft])
             {
-                layerPosition = layerPositions.Bottom;
-                transform.position = new Vector3(currentPos.x, layerPositionValues[(int)layerPositions.OutOfBoundsBottom]);
+                layerPosition = layerPositions.Right;
+                transform.position = new Vector3(
+                    currentPos.x,
+                    layerPositionValues[(int)layerPositions.OutOfBoundsRight],
+                    currentPos.z
+                );
             }
         }
     }

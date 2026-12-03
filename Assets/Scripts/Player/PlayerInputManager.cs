@@ -26,6 +26,14 @@ public class PlayerInputManager : MonoBehaviour
     public bool downClicked => swipeDown || (actions.Player.Move.ReadValue<Vector2>().y < 0 && actions.Player.Move.WasPressedThisFrame());
     public bool upClicked => swipeUp || (actions.Player.Move.ReadValue<Vector2>().y > 0 && actions.Player.Move.WasPressedThisFrame());
 
+    public bool leftClicked =>
+        actions.Player.Move.WasPressedThisFrame() &&
+        actions.Player.Move.ReadValue<Vector2>().x < 0;
+
+    public bool rightClicked =>
+        actions.Player.Move.WasPressedThisFrame() &&
+        actions.Player.Move.ReadValue<Vector2>().x > 0;
+
     private void Awake()
     {
         if (Instance != null)
