@@ -1,4 +1,3 @@
-using System.Numerics;
 using UnityEngine;
 
 public class ChunkScript : MonoBehaviour
@@ -11,6 +10,6 @@ public class ChunkScript : MonoBehaviour
         }
 
         float speed = GameManager.Instance.GetCurrentSpeed();
-        transform.Translate(UnityEngine.Vector3.left * speed * Time.deltaTime);
+        transform.Translate(Vector3.down * speed * Time.deltaTime, Space.World);
     }
 }

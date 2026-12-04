@@ -89,7 +89,7 @@ public class PlayerScript : MonoBehaviour
     [SerializeField] private SpriteRenderer spriteRenderer;
 
     [Header("Movement")]
-    [SerializeField] private float verticalSpeed;
+    [SerializeField] private float lateralSpeed;
     [SerializeField] private float[] layerPositionValues;
 
     [Header("Projectiles")]
@@ -269,37 +269,38 @@ public class PlayerScript : MonoBehaviour
                 layerPosition = layerPositions.OutOfBoundsRight;
             }
         }
+
         //Align to layer position
         Vector3 currentPos = transform.position;
-        float targetYPos = layerPositionValues[(int)layerPosition];
-        float lerpedYPos = Mathf.Lerp(currentPos.y, targetYPos, verticalSpeed * Time.deltaTime);
-        transform.position = new Vector3(currentPos.x, lerpedYPos, currentPos.z);
+        float targetXPos = layerPositionValues[(int)layerPosition];
+        float lerpedXPos = Mathf.Lerp(currentPos.x, targetXPos, lateralSpeed * Time.deltaTime);
+        transform.position = new Vector3(lerpedXPos, currentPos.y, currentPos.z);
 
         if (layerPosition == layerPositions.OutOfBoundsRight)
         {
-            if (currentPos.y - 0.5f < layerPositionValues[(int)layerPositions.OutOfBoundsRight])
+            if (currentPos.x + 0.5f > layerPositionValues[(int)layerPositions.OutOfBoundsRight])
             {
                 layerPosition = layerPositions.Left;
                 transform.position = new Vector3(
-                    currentPos.x,
                     layerPositionValues[(int)layerPositions.OutOfBoundsLeft],
+                    currentPos.y,
                     currentPos.z
-                );
-            }
-        }
+        );
+    }
+}
 
-        if (layerPosition == layerPositions.OutOfBoundsLeft)
-        {
-            if (currentPos.y + 0.5f > layerPositionValues[(int)layerPositions.OutOfBoundsLeft])
-            {
-                layerPosition = layerPositions.Right;
-                transform.position = new Vector3(
-                    currentPos.x,
-                    layerPositionValues[(int)layerPositions.OutOfBoundsRight],
-                    currentPos.z
-                );
-            }
-        }
+if (layerPosition == layerPositions.OutOfBoundsLeft)
+{
+    if (currentPos.x - 0.5f < layerPositionValues[(int)layerPositions.OutOfBoundsLeft])
+    {
+        layerPosition = layerPositions.Right;
+        transform.position = new Vector3(
+            layerPositionValues[(int)layerPositions.OutOfBoundsRight],
+            currentPos.y,
+            currentPos.z
+        );
+    }
+}
     }
 
     private void Shooting()

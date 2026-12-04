@@ -1336,11 +1336,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 9785107498971671, guid: 9b9a2e18ea927f347b220c88ef4c2862, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -5.2866273
+      value: -16.215975
       objectReference: {fileID: 0}
     - target: {fileID: 9785107498971671, guid: 9b9a2e18ea927f347b220c88ef4c2862, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.014846802
+      value: -6.5540237
       objectReference: {fileID: 0}
     - target: {fileID: 9785107498971671, guid: 9b9a2e18ea927f347b220c88ef4c2862, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2673,10 +2673,10 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1174627933}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.58, y: -2.32, z: 0}
-  m_LocalScale: {x: 1.6433692, y: 1.6433692, z: 1.6433692}
-  m_ConstrainProportionsScale: 0
+  m_LocalRotation: {x: -0, y: -0, z: 0.70710576, w: 0.70710784}
+  m_LocalPosition: {x: -0.00000005453331, y: -4, z: 0}
+  m_LocalScale: {x: 0.99999994, y: 0.99999994, z: 0.99999994}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 525573796}
   - {fileID: 1164617680}
@@ -2684,7 +2684,7 @@ Transform:
   - {fileID: 203072196}
   - {fileID: 885379923}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
 --- !u!114 &1174627938
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2698,7 +2698,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerScript
   spriteRenderer: {fileID: 1174627936}
-  verticalSpeed: 22
+  lateralSpeed: 0
   layerPositionValues:
   - 3.397
   - 0.99
@@ -8048,12 +8048,16 @@ PrefabInstance:
     m_TransformParent: {fileID: 1899911385}
     m_Modifications:
     - target: {fileID: 3779509918145940907, guid: f7fa307450045e445944ccf7eecc464b, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 3779509918145940907, guid: f7fa307450045e445944ccf7eecc464b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.22
+      value: -1.25
       objectReference: {fileID: 0}
     - target: {fileID: 3779509918145940907, guid: f7fa307450045e445944ccf7eecc464b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.66
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3779509918145940907, guid: f7fa307450045e445944ccf7eecc464b, type: 3}
       propertyPath: m_LocalPosition.z
@@ -9149,6 +9153,18 @@ PrefabInstance:
       propertyPath: initialChunk
       value: 
       objectReference: {fileID: 536612759}
+    - target: {fileID: 1327495247986121059, guid: ff2f529dae3bca14386a8edc038fe0f7, type: 3}
+      propertyPath: easyChunkList.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1327495247986121059, guid: ff2f529dae3bca14386a8edc038fe0f7, type: 3}
+      propertyPath: 'easyChunkList.Array.data[1]'
+      value: 
+      objectReference: {fileID: 526171442341463024, guid: 66259aa882f0fe1418ff9c0c981c8485, type: 3}
+    - target: {fileID: 1327495247986121059, guid: ff2f529dae3bca14386a8edc038fe0f7, type: 3}
+      propertyPath: 'easyChunkList.Array.data[2]'
+      value: 
+      objectReference: {fileID: 526171442341463024, guid: 318707e4eb7495647b0be87b89044bb0, type: 3}
     - target: {fileID: 3215168144079186006, guid: ff2f529dae3bca14386a8edc038fe0f7, type: 3}
       propertyPath: m_Name
       value: GameManager
@@ -9237,12 +9253,16 @@ PrefabInstance:
     m_TransformParent: {fileID: 1899911385}
     m_Modifications:
     - target: {fileID: 3779509918145940907, guid: f7fa307450045e445944ccf7eecc464b, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 3779509918145940907, guid: f7fa307450045e445944ccf7eecc464b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.22
+      value: 1.25
       objectReference: {fileID: 0}
     - target: {fileID: 3779509918145940907, guid: f7fa307450045e445944ccf7eecc464b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.66
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3779509918145940907, guid: f7fa307450045e445944ccf7eecc464b, type: 3}
       propertyPath: m_LocalPosition.z
