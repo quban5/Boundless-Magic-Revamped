@@ -282,25 +282,19 @@ public class PlayerScript : MonoBehaviour
             {
                 layerPosition = layerPositions.Left;
                 transform.position = new Vector3(
-                    layerPositionValues[(int)layerPositions.OutOfBoundsLeft],
-                    currentPos.y,
-                    currentPos.z
-        );
-    }
-}
+                    layerPositionValues[(int)layerPositions.OutOfBoundsLeft], currentPos.y, currentPos.z);
+            }
+        }
 
-if (layerPosition == layerPositions.OutOfBoundsLeft)
-{
-    if (currentPos.x - 0.5f < layerPositionValues[(int)layerPositions.OutOfBoundsLeft])
-    {
-        layerPosition = layerPositions.Right;
-        transform.position = new Vector3(
-            layerPositionValues[(int)layerPositions.OutOfBoundsRight],
-            currentPos.y,
-            currentPos.z
-        );
-    }
-}
+        if (layerPosition == layerPositions.OutOfBoundsLeft)
+        {
+            if (currentPos.x - 0.5f < layerPositionValues[(int)layerPositions.OutOfBoundsLeft])
+            {
+                layerPosition = layerPositions.Right;
+                transform.position = new Vector3(layerPositionValues[(int)layerPositions.OutOfBoundsRight], currentPos.y, currentPos.z);
+
+            }
+        }
     }
 
     private void Shooting()
