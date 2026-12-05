@@ -26,8 +26,8 @@ public class GameManager : MonoBehaviour
     [Header("Player")]
     [SerializeField] private PlayerScript playerScript;
     [Header("Movement Settings")]
-    [SerializeField] public float initialHorizontalSpeed;
-    public float horizontalSpeed;
+    [SerializeField] public float initialLateralSpeed;
+    public float lateralSpeed;
     [SerializeField] private float speedIncrease = 0.1f;
     [Serializable]
     public struct SpeedCaps
@@ -146,11 +146,11 @@ public class GameManager : MonoBehaviour
 
     private void IncreaseSpeed()
     {
-        if (horizontalSpeed < currentTargetSpeedCap)
+        if (lateralSpeed < currentTargetSpeedCap)
         {
-            horizontalSpeed = Mathf.MoveTowards(horizontalSpeed, currentTargetSpeedCap, speedIncrease * Time.deltaTime);
+            lateralSpeed = Mathf.MoveTowards(lateralSpeed, currentTargetSpeedCap, speedIncrease * Time.deltaTime);
         }
-        else if (horizontalSpeed == maxSpeedLimit)
+        else if (lateralSpeed == maxSpeedLimit)
         {
             isMaxSpeedReached = true;
         }
@@ -169,12 +169,12 @@ public class GameManager : MonoBehaviour
 
     public float GetCurrentSpeed()
     {
-        return horizontalSpeed * timeSlowScale;
+        return lateralSpeed * timeSlowScale;
     }
 
-    public void ResetHorizontalSpeed()
+    public void ResetLateralSpeed()
     {
-        horizontalSpeed = initialHorizontalSpeed;
+        lateralSpeed = initialLateralSpeed;
     }
 
     public void SetTimeSlowScale(float scale)
@@ -206,7 +206,7 @@ public class GameManager : MonoBehaviour
     {
         SceneManager.LoadScene(SceneNames.main);
         startRunEvent?.Invoke();
-        horizontalSpeed = initialHorizontalSpeed;
+        lateralSpeed = initialLateralSpeed;
 
         if (TutorialScript.isTutorialActive)
         {
@@ -218,10 +218,10 @@ public class GameManager : MonoBehaviour
     public void GameOver()
     {
         Debug.Log("Game Over! Final Score: " + score);
-        ResetHorizontalSpeed();
+        ResetLateralSpeed();
         gameOverEvent?.Invoke();
         score = 0;
-        currentTargetSpeedCap = initialHorizontalSpeed;
+        currentTargetSpeedCap = initialLateralSpeed;
         isMaxSpeedReached = false;
         enemyList.Clear();
         isTutorialActive = false;

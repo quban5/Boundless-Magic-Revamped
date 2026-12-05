@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using UnityEngine.EventSystems;
 
+[DefaultExecutionOrder(-100)]
 public class PlayerInputManager : MonoBehaviour
 {
     public static PlayerInputManager Instance { get; private set; }
@@ -13,8 +14,8 @@ public class PlayerInputManager : MonoBehaviour
     private Vector3 lastPosition; //last touch position
     private float dragDistance; // minimum distance for swipe to be registered
 
-    private bool swipeUp;
-    private bool swipeDown;
+    private bool swipeLeft;
+    private bool swipeRight;
     private bool tapShoot;
     private bool swipeAvailable = true;
 
@@ -23,14 +24,14 @@ public class PlayerInputManager : MonoBehaviour
     //public bool JumpPressed => actions.Player.Jump.IsPressed();
     public bool ShootClicked => tapShoot || actions.Player.Shoot.WasPressedThisFrame();
     public bool restartClicked => actions.Player.Restart.WasPressedThisFrame();
-    public bool downClicked => swipeDown || (actions.Player.Move.ReadValue<Vector2>().y < 0 && actions.Player.Move.WasPressedThisFrame());
-    public bool upClicked => swipeUp || (actions.Player.Move.ReadValue<Vector2>().y > 0 && actions.Player.Move.WasPressedThisFrame());
 
     public bool leftClicked =>
+        swipeLeft ||
         actions.Player.Move.WasPressedThisFrame() &&
         actions.Player.Move.ReadValue<Vector2>().x < 0;
 
     public bool rightClicked =>
+        swipeRight ||
         actions.Player.Move.WasPressedThisFrame() &&
         actions.Player.Move.ReadValue<Vector2>().x > 0;
 
@@ -48,7 +49,7 @@ public class PlayerInputManager : MonoBehaviour
 
     void Start()
     {
-        dragDistance = Screen.height * 5 / 100; //dragDistance is 15% height of the screen
+        dragDistance = Screen.width * 0.08f;
     } 
 
     private void Update()
@@ -63,8 +64,8 @@ public class PlayerInputManager : MonoBehaviour
 
     private void LateUpdate()
     {
-        swipeUp = false;
-        swipeDown = false;
+        swipeLeft = false;
+        swipeRight = false;
         tapShoot = false;
     }
 
@@ -92,17 +93,15 @@ public class PlayerInputManager : MonoBehaviour
             if (isTouchOverUI) return;
             lastPosition = touch.position.ReadValue();
 
-            if (Mathf.Abs(lastPosition.y - firstPosition.y) > dragDistance && swipeAvailable)
+            if (Mathf.Abs(lastPosition.x - firstPosition.x) > dragDistance && swipeAvailable)
             {
-                if (lastPosition.y > firstPosition.y)
+                if (lastPosition.x > firstPosition.x)
                 {
-                    Debug.Log("Up Swipe");
-                    swipeUp = true; 
+                    swipeRight = true; 
                 }
                 else
                 {
-                    Debug.Log("Down Swipe");
-                    swipeDown = true; 
+                    swipeLeft = true; 
                 }
 
                 swipeAvailable = false;
@@ -120,9 +119,8 @@ public class PlayerInputManager : MonoBehaviour
 
             
 
-                if (Mathf.Abs(lastPosition.y - firstPosition.y) < dragDistance)
+                if (Mathf.Abs(lastPosition.x - firstPosition.x) < dragDistance)
                 {
-                    Debug.Log("Shoot");
                     tapShoot = true;
                 }
         }

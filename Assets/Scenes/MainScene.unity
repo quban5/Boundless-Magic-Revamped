@@ -1105,7 +1105,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af7419c07ed7329438e4318984a8ed27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraScript
-  trackWidth: 2.44
+  laneWidth: 2.5
   trackCount: 3
 --- !u!4 &525573796 stripped
 Transform:
@@ -2698,14 +2698,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerScript
   spriteRenderer: {fileID: 1174627936}
-  lateralSpeed: 0
-  layerPositionValues:
-  - 3.397
-  - 0.99
-  - -1.46
-  - -3.93
-  - -5.98
-  - 6.17
+  lateralSpeed: 22
+  laneCount: 3
   projectilePrefab: {fileID: 5840548823809149866, guid: 2f09894469711aa4abdd24e470700b88, type: 3}
   fireballPrefab: {fileID: 6968994161513268655, guid: dfda97f7cd3469242a44698d217c9d18, type: 3}
   invincibilityDuration: 6

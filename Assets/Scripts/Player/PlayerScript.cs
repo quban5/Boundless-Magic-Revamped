@@ -90,7 +90,8 @@ public class PlayerScript : MonoBehaviour
 
     [Header("Movement")]
     [SerializeField] private float lateralSpeed;
-    [SerializeField] private float[] layerPositionValues;
+    [SerializeField] private int laneCount = 3;
+    private Camera cam;
 
     [Header("Projectiles")]
     [SerializeField] private GameObject projectilePrefab;
@@ -133,10 +134,28 @@ public class PlayerScript : MonoBehaviour
         OutOfBoundsRight = 4
     }
 
+    private float laneWidth => cam.orthographicSize * 2f * cam.aspect / laneCount;
+
+    private float LaneToX(layerPositions p)
+    {
+        int offset = p switch
+        {
+            layerPositions.Left => -1,
+            layerPositions.Middle => 0,
+            layerPositions.Right => 1,
+            layerPositions.OutOfBoundsLeft => -2,
+            layerPositions.OutOfBoundsRight => 2,
+            _ => 0
+        };
+        return cam.transform.position.x + offset * laneWidth;
+    }
+
     private layerPositions layerPosition;
 
     void Start()
     {
+        cam = Camera.main;
+
         layerPosition = layerPositions.Middle;
 
         SpellManager.invincibilityEvent += StartInvincibility;
@@ -245,7 +264,7 @@ public class PlayerScript : MonoBehaviour
 
     private void Movement()
     {
-        //Move up
+        //Move left
         if (PlayerInputManager.Instance.leftClicked)
         {
             if ((int)layerPosition > 0)
@@ -257,7 +276,8 @@ public class PlayerScript : MonoBehaviour
                 layerPosition = layerPositions.OutOfBoundsLeft;
             }
         }
-        //Move down
+        
+        //Move right
         if (PlayerInputManager.Instance.rightClicked)
         {
             if ((int)layerPosition < 2)
@@ -272,28 +292,27 @@ public class PlayerScript : MonoBehaviour
 
         //Align to layer position
         Vector3 currentPos = transform.position;
-        float targetXPos = layerPositionValues[(int)layerPosition];
-        float lerpedXPos = Mathf.Lerp(currentPos.x, targetXPos, lateralSpeed * Time.deltaTime);
-        transform.position = new Vector3(lerpedXPos, currentPos.y, currentPos.z);
+        float targetX = LaneToX(layerPosition);
 
-        if (layerPosition == layerPositions.OutOfBoundsRight)
+        float newX = Mathf.Lerp(currentPos.x, targetX, Mathf.Clamp01(lateralSpeed * Time.deltaTime));
+
+        if (Mathf.Abs(newX - targetX) < 0.02f)
+            newX = targetX;
+
+        transform.position = new Vector3(newX, currentPos.y, currentPos.z);
+
+        float exitThreshold = laneWidth * 0.2f;
+
+        if (layerPosition == layerPositions.OutOfBoundsRight && newX + exitThreshold > LaneToX(layerPositions.OutOfBoundsRight))
         {
-            if (currentPos.x + 0.5f > layerPositionValues[(int)layerPositions.OutOfBoundsRight])
-            {
-                layerPosition = layerPositions.Left;
-                transform.position = new Vector3(
-                    layerPositionValues[(int)layerPositions.OutOfBoundsLeft], currentPos.y, currentPos.z);
-            }
+            layerPosition = layerPositions.Left;
+            transform.position = new Vector3(LaneToX(layerPositions.OutOfBoundsLeft), currentPos.y, currentPos.z);
         }
 
-        if (layerPosition == layerPositions.OutOfBoundsLeft)
+        if (layerPosition == layerPositions.OutOfBoundsLeft && newX - exitThreshold < LaneToX(layerPositions.OutOfBoundsLeft))
         {
-            if (currentPos.x - 0.5f < layerPositionValues[(int)layerPositions.OutOfBoundsLeft])
-            {
-                layerPosition = layerPositions.Right;
-                transform.position = new Vector3(layerPositionValues[(int)layerPositions.OutOfBoundsRight], currentPos.y, currentPos.z);
-
-            }
+            layerPosition = layerPositions.Right;
+            transform.position = new Vector3(LaneToX(layerPositions.OutOfBoundsRight), currentPos.y, currentPos.z);
         }
     }
 
@@ -303,7 +322,7 @@ public class PlayerScript : MonoBehaviour
         {
             GameObject newBullet = Instantiate(projectilePrefab, transform.position, transform.rotation);
             ProjectileScript projectileScript = newBullet.GetComponent<ProjectileScript>();
-            projectileScript.AddSpeed(GameManager.Instance.horizontalSpeed + 5f);
+            projectileScript.AddSpeed(GameManager.Instance.lateralSpeed + 5f);
             AudioManager.Instance.PlayShootSound();
         }
     }
