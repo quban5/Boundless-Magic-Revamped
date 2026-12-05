@@ -89,7 +89,7 @@ public class PlayerScript : MonoBehaviour
     [SerializeField] private SpriteRenderer spriteRenderer;
 
     [Header("Movement")]
-    [SerializeField] private float lateralSpeed;
+    [SerializeField] private float verticalSpeed;
     [SerializeField] private float[] layerPositionValues;
 
     [Header("Projectiles")]
@@ -129,8 +129,8 @@ public class PlayerScript : MonoBehaviour
         Left = 0,
         Middle = 1,
         Right = 2,
-        OutOfBoundsLeft = 3,
-        OutOfBoundsRight = 4
+        OutOfBoundsRight = 3,
+        OutOfBoundsLeft = 4
     }
 
     private layerPositions layerPosition;
@@ -273,7 +273,7 @@ public class PlayerScript : MonoBehaviour
         //Align to layer position
         Vector3 currentPos = transform.position;
         float targetXPos = layerPositionValues[(int)layerPosition];
-        float lerpedXPos = Mathf.Lerp(currentPos.x, targetXPos, lateralSpeed * Time.deltaTime);
+        float lerpedXPos = Mathf.Lerp(currentPos.x, targetXPos, verticalSpeed * Time.deltaTime);
         transform.position = new Vector3(lerpedXPos, currentPos.y, currentPos.z);
 
         if (layerPosition == layerPositions.OutOfBoundsRight)
@@ -281,8 +281,7 @@ public class PlayerScript : MonoBehaviour
             if (currentPos.x + 0.5f > layerPositionValues[(int)layerPositions.OutOfBoundsRight])
             {
                 layerPosition = layerPositions.Left;
-                transform.position = new Vector3(
-                    layerPositionValues[(int)layerPositions.OutOfBoundsLeft], currentPos.y, currentPos.z);
+                transform.position = new Vector3(layerPositionValues[(int)layerPositions.OutOfBoundsLeft], currentPos.y, currentPos.z);
             }
         }
 
@@ -303,7 +302,7 @@ public class PlayerScript : MonoBehaviour
         {
             GameObject newBullet = Instantiate(projectilePrefab, transform.position, transform.rotation);
             ProjectileScript projectileScript = newBullet.GetComponent<ProjectileScript>();
-            projectileScript.AddSpeed(GameManager.Instance.horizontalSpeed + 5f);
+            projectileScript.AddSpeed(GameManager.Instance.verticalSpeed + 5f);
             AudioManager.Instance.PlayShootSound();
         }
     }
