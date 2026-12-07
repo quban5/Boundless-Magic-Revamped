@@ -2834,12 +2834,40 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1327495247986121059, guid: ff2f529dae3bca14386a8edc038fe0f7, type: 3}
+      propertyPath: mediumChunkList.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1327495247986121059, guid: ff2f529dae3bca14386a8edc038fe0f7, type: 3}
       propertyPath: 'easyChunkList.Array.data[1]'
       value: 
       objectReference: {fileID: 526171442341463024, guid: 318707e4eb7495647b0be87b89044bb0, type: 3}
+    - target: {fileID: 1327495247986121059, guid: ff2f529dae3bca14386a8edc038fe0f7, type: 3}
+      propertyPath: 'mediumChunkList.Array.data[3]'
+      value: 
+      objectReference: {fileID: 526171442341463024, guid: af028936968b9a049b862894b777898d, type: 3}
+    - target: {fileID: 1327495247986121059, guid: ff2f529dae3bca14386a8edc038fe0f7, type: 3}
+      propertyPath: 'rewardChunkList.Array.data[0]'
+      value: 
+      objectReference: {fileID: 526171442341463024, guid: 42f26dc403a10f946913a297d978d178, type: 3}
     - target: {fileID: 3215168144079186006, guid: ff2f529dae3bca14386a8edc038fe0f7, type: 3}
       propertyPath: m_Name
       value: GameManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230979066575609027, guid: ff2f529dae3bca14386a8edc038fe0f7, type: 3}
+      propertyPath: lateralSpeed
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230979066575609027, guid: ff2f529dae3bca14386a8edc038fe0f7, type: 3}
+      propertyPath: verticalSpeed
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230979066575609027, guid: ff2f529dae3bca14386a8edc038fe0f7, type: 3}
+      propertyPath: initialLateralSpeed
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230979066575609027, guid: ff2f529dae3bca14386a8edc038fe0f7, type: 3}
+      propertyPath: initialVerticalSpeed
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4641583260551929100, guid: ff2f529dae3bca14386a8edc038fe0f7, type: 3}
       propertyPath: mainTheme

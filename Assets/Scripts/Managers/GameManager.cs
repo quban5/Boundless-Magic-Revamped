@@ -26,8 +26,8 @@ public class GameManager : MonoBehaviour
     [Header("Player")]
     [SerializeField] private PlayerScript playerScript;
     [Header("Movement Settings")]
-    [SerializeField] public float initialLateralSpeed;
-    public float lateralSpeed;
+    [SerializeField] public float initialVerticalSpeed;
+    public float verticalSpeed;
     [SerializeField] private float speedIncrease = 0.1f;
     [Serializable]
     public struct SpeedCaps
@@ -146,11 +146,11 @@ public class GameManager : MonoBehaviour
 
     private void IncreaseSpeed()
     {
-        if (lateralSpeed < currentTargetSpeedCap)
+        if (verticalSpeed < currentTargetSpeedCap)
         {
-            lateralSpeed = Mathf.MoveTowards(lateralSpeed, currentTargetSpeedCap, speedIncrease * Time.deltaTime);
+            verticalSpeed = Mathf.MoveTowards(verticalSpeed, currentTargetSpeedCap, speedIncrease * Time.deltaTime);
         }
-        else if (lateralSpeed == maxSpeedLimit)
+        else if (verticalSpeed == maxSpeedLimit)
         {
             isMaxSpeedReached = true;
         }
@@ -169,12 +169,12 @@ public class GameManager : MonoBehaviour
 
     public float GetCurrentSpeed()
     {
-        return lateralSpeed * timeSlowScale;
+        return verticalSpeed * timeSlowScale;
     }
 
-    public void ResetLateralSpeed()
+    public void ResetVerticalSpeed()
     {
-        lateralSpeed = initialLateralSpeed;
+        verticalSpeed = initialVerticalSpeed;
     }
 
     public void SetTimeSlowScale(float scale)
@@ -206,7 +206,7 @@ public class GameManager : MonoBehaviour
     {
         SceneManager.LoadScene(SceneNames.main);
         startRunEvent?.Invoke();
-        lateralSpeed = initialLateralSpeed;
+        verticalSpeed = initialVerticalSpeed;
 
         if (TutorialScript.isTutorialActive)
         {
@@ -218,10 +218,10 @@ public class GameManager : MonoBehaviour
     public void GameOver()
     {
         Debug.Log("Game Over! Final Score: " + score);
-        ResetLateralSpeed();
+        ResetVerticalSpeed();
         gameOverEvent?.Invoke();
         score = 0;
-        currentTargetSpeedCap = initialLateralSpeed;
+        currentTargetSpeedCap = initialVerticalSpeed;
         isMaxSpeedReached = false;
         enemyList.Clear();
         isTutorialActive = false;

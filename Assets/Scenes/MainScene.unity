@@ -1382,12 +1382,17 @@ PrefabInstance:
       propertyPath: m_LocalPosition.x
       value: 16.13
       objectReference: {fileID: 0}
+    - target: {fileID: 6902004869776847578, guid: 9b9a2e18ea927f347b220c88ef4c2862, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 8.554024
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 5667330638084565663, guid: 9b9a2e18ea927f347b220c88ef4c2862, type: 3}
     - {fileID: 6147451751347965377, guid: 9b9a2e18ea927f347b220c88ef4c2862, type: 3}
     - {fileID: 4460690696783938753, guid: 9b9a2e18ea927f347b220c88ef4c2862, type: 3}
     - {fileID: 3177464709833816377, guid: 9b9a2e18ea927f347b220c88ef4c2862, type: 3}
+    - {fileID: 6605838179060775129, guid: 9b9a2e18ea927f347b220c88ef4c2862, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9b9a2e18ea927f347b220c88ef4c2862, type: 3}
@@ -2698,7 +2703,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerScript
   spriteRenderer: {fileID: 1174627936}
-  lateralSpeed: 22
+  laneChangeSpeed: 22
   laneCount: 3
   projectilePrefab: {fileID: 5840548823809149866, guid: 2f09894469711aa4abdd24e470700b88, type: 3}
   fireballPrefab: {fileID: 6968994161513268655, guid: dfda97f7cd3469242a44698d217c9d18, type: 3}
@@ -9078,63 +9083,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2109461934}
   m_CullTransparentMesh: 1
---- !u!1001 &608012819179968624
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 706906276491509330, guid: 143921769f167354481a2601ec60a6ef, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.02
-      objectReference: {fileID: 0}
-    - target: {fileID: 706906276491509330, guid: 143921769f167354481a2601ec60a6ef, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -2.19
-      objectReference: {fileID: 0}
-    - target: {fileID: 706906276491509330, guid: 143921769f167354481a2601ec60a6ef, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 706906276491509330, guid: 143921769f167354481a2601ec60a6ef, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 706906276491509330, guid: 143921769f167354481a2601ec60a6ef, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 706906276491509330, guid: 143921769f167354481a2601ec60a6ef, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 706906276491509330, guid: 143921769f167354481a2601ec60a6ef, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 706906276491509330, guid: 143921769f167354481a2601ec60a6ef, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 706906276491509330, guid: 143921769f167354481a2601ec60a6ef, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 706906276491509330, guid: 143921769f167354481a2601ec60a6ef, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5307771623665062981, guid: 143921769f167354481a2601ec60a6ef, type: 3}
-      propertyPath: m_Name
-      value: ElementalNode
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 143921769f167354481a2601ec60a6ef, type: 3}
 --- !u!1001 &2807893815484492332
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9152,6 +9100,10 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 1327495247986121059, guid: ff2f529dae3bca14386a8edc038fe0f7, type: 3}
+      propertyPath: mediumChunkList.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1327495247986121059, guid: ff2f529dae3bca14386a8edc038fe0f7, type: 3}
       propertyPath: 'easyChunkList.Array.data[1]'
       value: 
       objectReference: {fileID: 526171442341463024, guid: 66259aa882f0fe1418ff9c0c981c8485, type: 3}
@@ -9159,9 +9111,33 @@ PrefabInstance:
       propertyPath: 'easyChunkList.Array.data[2]'
       value: 
       objectReference: {fileID: 526171442341463024, guid: 318707e4eb7495647b0be87b89044bb0, type: 3}
+    - target: {fileID: 1327495247986121059, guid: ff2f529dae3bca14386a8edc038fe0f7, type: 3}
+      propertyPath: 'mediumChunkList.Array.data[3]'
+      value: 
+      objectReference: {fileID: 526171442341463024, guid: af028936968b9a049b862894b777898d, type: 3}
+    - target: {fileID: 1327495247986121059, guid: ff2f529dae3bca14386a8edc038fe0f7, type: 3}
+      propertyPath: 'rewardChunkList.Array.data[0]'
+      value: 
+      objectReference: {fileID: 526171442341463024, guid: 42f26dc403a10f946913a297d978d178, type: 3}
     - target: {fileID: 3215168144079186006, guid: ff2f529dae3bca14386a8edc038fe0f7, type: 3}
       propertyPath: m_Name
       value: GameManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230979066575609027, guid: ff2f529dae3bca14386a8edc038fe0f7, type: 3}
+      propertyPath: lateralSpeed
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230979066575609027, guid: ff2f529dae3bca14386a8edc038fe0f7, type: 3}
+      propertyPath: verticalSpeed
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230979066575609027, guid: ff2f529dae3bca14386a8edc038fe0f7, type: 3}
+      propertyPath: initialLateralSpeed
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230979066575609027, guid: ff2f529dae3bca14386a8edc038fe0f7, type: 3}
+      propertyPath: initialVerticalSpeed
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4641583260551929100, guid: ff2f529dae3bca14386a8edc038fe0f7, type: 3}
       propertyPath: mainTheme
@@ -9550,4 +9526,3 @@ SceneRoots:
   - {fileID: 4363207947824256619}
   - {fileID: 536612758}
   - {fileID: 1808844052}
-  - {fileID: 608012819179968624}

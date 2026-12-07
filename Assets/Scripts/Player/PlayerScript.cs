@@ -89,7 +89,7 @@ public class PlayerScript : MonoBehaviour
     [SerializeField] private SpriteRenderer spriteRenderer;
 
     [Header("Movement")]
-    [SerializeField] private float lateralSpeed;
+    [SerializeField] private float laneChangeSpeed;
     [SerializeField] private int laneCount = 3;
     private Camera cam;
 
@@ -294,7 +294,7 @@ public class PlayerScript : MonoBehaviour
         Vector3 currentPos = transform.position;
         float targetX = LaneToX(layerPosition);
 
-        float newX = Mathf.Lerp(currentPos.x, targetX, Mathf.Clamp01(lateralSpeed * Time.deltaTime));
+        float newX = Mathf.Lerp(currentPos.x, targetX, Mathf.Clamp01(laneChangeSpeed * Time.deltaTime));
 
         if (Mathf.Abs(newX - targetX) < 0.02f)
             newX = targetX;
@@ -322,7 +322,7 @@ public class PlayerScript : MonoBehaviour
         {
             GameObject newBullet = Instantiate(projectilePrefab, transform.position, transform.rotation);
             ProjectileScript projectileScript = newBullet.GetComponent<ProjectileScript>();
-            projectileScript.AddSpeed(GameManager.Instance.lateralSpeed + 5f);
+            projectileScript.AddSpeed(GameManager.Instance.verticalSpeed + 5f);
             AudioManager.Instance.PlayShootSound();
         }
     }
