@@ -2718,6 +2718,7 @@ MonoBehaviour:
   sword: {fileID: 1295154884}
   shieldLifetime: 10
   swordLifetime: 10
+  playerSprite: {fileID: 0}
 --- !u!50 &1174627939
 Rigidbody2D:
   serializedVersion: 5

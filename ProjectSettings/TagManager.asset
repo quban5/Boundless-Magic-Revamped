@@ -9,6 +9,7 @@ TagManager:
   - Enemy
   - ChunkEntry
   - SpawnChunkTrigger
+  - ElementalNode
   layers:
   - Default
   - TransparentFX

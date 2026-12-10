@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3848047659916736639}
   m_Layer: 0
   m_Name: ElementalNode
-  m_TagString: Untagged
+  m_TagString: ElementalNode
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -105,9 +105,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc1cb82924285454eba11d6d314fec8e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Element_pickup
-  colorQ: {r: 1, g: 0, b: 0, a: 1}
-  colorW: {r: 1, g: 0.9600028, b: 0, a: 1}
-  colorE: {r: 0, g: 0, b: 1, a: 1}
+  colorZ: {r: 1, g: 0, b: 0, a: 1}
+  colorX: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  colorC: {r: 0, g: 0, b: 1, a: 1}
 --- !u!61 &3848047659916736639
 BoxCollider2D:
   m_ObjectHideFlags: 0

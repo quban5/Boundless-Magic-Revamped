@@ -14,14 +14,17 @@ public class ColorPalette : MonoBehaviour
         {
             case 0:
                 color = colorZ;
+                Destroy(gameObject);
                 return true;
 
             case 1:
                 color = colorX;
+                Destroy(gameObject);
                 return true;
 
             case 2:
                 color = colorC;
+                Destroy(gameObject);
                 return true;
 
             default:

@@ -6,82 +6,6 @@ using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody2D))]
 
-public class PlayerColorInteraction : MonoBehaviour
-{
-    [Header("Player")]
-    [SerializeField] private SpriteRenderer playerSprite;
-
-    private ColorPalette targetPalette;
-
-    private void Awake()
-    {
-        if (playerSprite == null)
-        {
-            playerSprite = GetComponent<SpriteRenderer>();
-        }
-    }
-
-    private void Update()
-    {
-        //color selection
-        if (targetPalette == null)
-            return;
-
-        if (Keyboard.current == null)
-            return;
-
-        if (Keyboard.current.zKey.wasPressedThisFrame)
-        {
-            ApplyColor(0);
-        }
-
-        else if (Keyboard.current.xKey.wasPressedThisFrame)
-        {
-            ApplyColor(1);
-        }
-
-        else if (Keyboard.current.cKey.wasPressedThisFrame)
-        {
-            ApplyColor(2);
-        }
-    }
-    //player color = selected color
-    private void ApplyColor(int index)
-    {
-        if (targetPalette.TryGetColor(index, out Color selectedColor))
-        {
-            playerSprite.color = selectedColor;
-
-            Debug.Log("color nr" + (index + 1));
-        }
-    }
-
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        ColorPalette palette =
-            other.GetComponentInParent<ColorPalette>();
-
-        if (palette != null)
-        {
-            targetPalette = palette;
-
-            Debug.Log("in range");
-        }
-    }
-
-    private void OnTriggerExit2D(Collider2D other)
-    {
-        ColorPalette palette =
-            other.GetComponentInParent<ColorPalette>();
-
-        if (palette == targetPalette)
-        {
-            targetPalette = null;
-
-            Debug.Log("out of range");
-        }
-    }
-}
 
 public class PlayerScript : MonoBehaviour
 {
@@ -115,6 +39,11 @@ public class PlayerScript : MonoBehaviour
     [SerializeField] private float swordLifetime;
     private IEnumerator shieldTimer;
     private IEnumerator swordTimer;
+
+    [Header("Sprite")]
+    [SerializeField] private SpriteRenderer playerSprite;
+
+    private ColorPalette targetPalette;
 
     //Runtime state
     private bool dead;
@@ -167,6 +96,11 @@ public class PlayerScript : MonoBehaviour
 
         dead = false;
 
+        if (playerSprite == null)
+        {
+            playerSprite = GetComponent<SpriteRenderer>();
+        }
+
         shieldTimer = ShieldTimer();
         swordTimer = SwordTimer();
     }
@@ -179,6 +113,36 @@ public class PlayerScript : MonoBehaviour
             Shooting();
             CalculateTimeSlow();
             CalculateGraceTimer();
+
+            //color selection
+            if (targetPalette == null)
+                return;
+
+            if (Keyboard.current == null)
+                return;
+
+            if (Keyboard.current.zKey.wasPressedThisFrame)
+            {
+                Debug.Log("pressed");
+                ApplyColor(0);
+            }
+            else if (Keyboard.current.xKey.wasPressedThisFrame)
+            {
+                ApplyColor(1);
+            }
+            else if (Keyboard.current.cKey.wasPressedThisFrame)
+            {
+                ApplyColor(2);
+            }
+        }
+    }
+
+    private void ApplyColor(int index)
+    {
+        if (targetPalette.TryGetColor(index, out Color selectedColor))
+        {
+            playerSprite.color = selectedColor;
+            Debug.Log("color nr" + (index + 1));
         }
     }
 
@@ -452,6 +416,16 @@ public class PlayerScript : MonoBehaviour
             if (!inner)
             {
                 ChunkManager.Instance.SpawnChunk();
+            }
+        }
+        if (collision.gameObject.CompareTag("ElementalNode"))
+        {
+            ColorPalette palette = collision.GetComponentInParent<ColorPalette>();
+
+            if (palette != null)
+            {
+                targetPalette = palette;
+                Debug.Log("in range");
             }
         }
     }
